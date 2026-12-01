@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ग्रामीण रोजगार सेवा - अधिकृत शेती व कामगार जोडणी व्यासपीठ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #f0fdf4;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    }
+    
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text-main); padding-bottom: 90px; }
+    
+    header {
+      background: linear-gradient(135deg, #0d47a1 0%, #15803d 100%);
+      color: #fff;
+      padding: 18px 16px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 20px rgba(13, 71, 161, 0.18);
+    }
+    .header-content { max-width: 650px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+    
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      background: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.3px; color: #ffffff; display: flex; align-items: center; gap: 6px; }
+    .verified-badge { background: #388e3c; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.4); }
+    .brand-subtitle { font-size: 0.82rem; opacity: 0.92; margin-top: 3px; font-weight: 500; color: #e2e8f0; }
+    
+    .trust-strip {
+      background: #ffffff;
+      max-width: 650px;
+      margin: -14px auto 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .trust-item { display: flex; align-items: center; gap: 5px; }
+
+    .container { max-width: 650px; margin: 0 auto; padding: 0 16px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-around;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+      z-index: 100;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      gap: 3px;
+      padding: 4px 6px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 1.25rem; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    
+    label { display: block; font-size: 0.83rem; font-weight: 600; color: #334155; margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    button.btn-primary {
+      margin-top: 14px;
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);
+    }
+    
+    .unlock-btn {
+      width: 100%;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.2);
+    }
+    
+    .action-group { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-call {
+      flex: 1;
+      padding: 10px;
+      background: #16a34a;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .btn-wa {
+      flex: 1;
+      padding: 10px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .img-preview {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--primary-light);
+      border: 1px solid #bbf7d0;
+      padding: 10px;
+      border-radius: 9px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-lbl { font-size: 0.72rem; color: #166534; font-weight: 600; }
+
+    .hidden { display: none; }
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .sub-btn { flex: 1; padding: 8px; background: #e2e8f0; border: none; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+    .sub-btn.active { background: var(--primary); color: #fff; }
+    .policy-box { background: #fff7ed; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo-box">
+        <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="45" r="22" fill="#F59E0B"/>
+          <path d="M20 75C35 60 65 60 80 75V85H20V75Z" fill="#15803D"/>
+          <path d="M15 82C35 70 65 70 85 82V90H15V82Z" fill="#166534"/>
+          <path d="M35 50L45 40L55 48L65 38" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="50" r="42" stroke="#15803D" stroke-width="4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          ग्रामीण रोजगार सेवा
+          <span class="verified-badge">✓ अधिकृत पोर्टल</span>
+        </div>
+        <div class="brand-subtitle">शेती कामे, दुकाने, ट्रॅक्टर, जेसीबी व यंत्रांचे विश्वसनीय व्यासपीठ</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust-strip">
+    <div class="trust-item">🔒 १००% सुरक्षित संपर्क</div>
+    <div class="trust-item">⚡ तात्काळ सेवा</div>
+    <div class="trust-item">🤝 पारदर्शक व्यवहार</div>
+  </div>
+
+  <div class="container">
+
+    <section id="machinery" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-btn active" onclick="filterMachinery('all', this)">सर्व सेवा</button>
+        <button class="sub-btn" onclick="filterMachinery('ट्रॅक्टर', this)">🚜 ट्रॅक्टर</button>
+        <button class="sub-btn" onclick="filterMachinery('जेसीबी', this)">🏗️ जेसीबी</button>
+        <button class="sub-btn" onclick="filterMachinery('मळणी यंत्र', this)">🌾 मळणी यंत्र</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>उपलब्ध वाहने व यंत्रचालक</span>
+          <span style="font-size:0.78rem; color:var(--text-muted);">₹३० भरून नंबर अनलॉक करा</span>
+        </div>
+        <div id="machineryList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">यंत्रचालक व चालक नोंदणी फॉर्म</div>
+        <form onsubmit="addVehicleDriver(event)">
+          <label>चालकाचे / मालकाचे नाव</label>
+          <input type="text" id="vName" required placeholder="उदा. ज्ञानेश्वर सूर्यवंशी" />
+          <label>मोबाईल नंबर</label>
+          <input type="tel" id="vPhone" required placeholder="उदा. 9850112233" />
+          <label>वाहन / यंत्र प्रकार</label>
+          <select id="vType">
+            <option>ट्रॅक्टर (नांगरणी / पेरणी / रोटर / ट्रॉली)</option>
+            <option>जेसीबी (खोदकाम / विहीर / नाला)</option>
+            <option>मळणी यंत्र (सोयाबीन / गहू / तूर खळे)</option>
+          </select>
+          <label>गाव व तालुका</label>
+          <input type="text" id="vPlace" required placeholder="उदा. निळा, ता. पूर्णा" />
+          <label>अपेक्षित भाडे दर (प्रति तास / प्रति एकर ₹)</label>
+          <input type="text" id="vRate" required placeholder="उदा. ₹१२००/एकरा किंवा ₹९००/तास" />
+          <button class="btn-primary" type="submit">नोंदणी करा</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="farmReq" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">शेतकऱ्यांची कामाची व शेताची मागणी</div>
+        <form onsubmit="addFarmRequest(event)">
+          <label>शेतकऱ्याचे नाव</label>
+          <input type="text" id="fName" required placeholder="उदा. ज्ञानेश्वर सूर्यवंशी" />
+          <label>मोबाईल नंबर</label>
+          <input type="tel" id="fPhone" required placeholder="उदा. 9850112233" />
+          <label>लागणारे काम / सेवा</label>
+          <select id="fWork">
+            <option>ट्रॅक्टर - नांगरणी / पेरणी / रोटर</option>
+            <option>जेसीबी - खोदकाम / शेततळे</option>
+            <option>मळणी यंत्र - सोयाबीन खळे</option>
+            <option>मळणी यंत्र - गहू खळे</option>
+            <option>मळणी यंत्र - तूर खळे</option>
+          </select>
+          <label>शेताचे क्षेत्रफल (एकरात)</label>
+          <input type="text" id="fAcres" required placeholder="उदा. ४ एकर" />
+          <label>गाव / ठिकाण</label>
+          <input type="text" id="fLocation" required placeholder="उदा. निळा, ता. पूर्णा" />
+          <label>शेताचा फोटो (पर्यायी)</label>
+          <input type="file" id="fPhoto" accept="image/*" onchange="previewFarmPhoto(event)" />
+          <img id="photoPreview" class="img-preview hidden" src="" alt="शेताचा फोटो" />
+          <button class="btn-primary" type="submit">मागणी नोंदवा</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">शेतकऱ्यांकडून आलेल्या सध्याच्या मागण्या</div>
+        <div id="farmReqList"></div>
+      </div>
+    </section>
+
+    <section id="workers" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">उपलब्ध मजूर व दुकान कामगार</div>
+        <div id="workerList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">कामगार / मजूर नोंदणी फॉर्म (मोफत)</div>
+        <form onsubmit="addWorker(event)">
+          <label>कामगाराचे संपूर्ण नाव</label>
+          <input type="text" id="wName" required placeholder="उदा. संतोष नामदेव जाधव" />
+          <label>मोबाईल नंबर</label>
+          <input type="tel" id="wPhone" required placeholder="उदा. 9850112233" />
+          <label>गाव / परिसर</label>
+          <input type="text" id="wVillage" required placeholder="उदा. पूर्णा / कात्रज" />
+          <label>कौशल्य / काम</label>
+          <select id="wSkill">
+            <option>शेती काम (खुरपणी / कापणी / फवारणी)</option>
+            <option>किराणा दुकान कामगार</option>
+            <option>मोबाईल दुकान हेल्पर / सेल्स</option>
+            <option>कापड दुकान सेल्समन / हेल्पर</option>
+            <option>हॉटेल / इतर व्यवसाय</option>
+          </select>
+          <label>अपेक्षित रोजंदारी (₹)</label>
+          <input type="number" id="wWage" required value="500" />
+          <button class="btn-primary" type="submit">नोंदणी पूर्ण करा</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="postJob" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">शेतमालक / दुकानदार नोकरी नोंदणी</div>
+        <form onsubmit="addJob(event)">
+          <label>मालकाचे / दुकानदाराचे नाव</label>
+          <input type="text" id="jOwner" required placeholder="उदा. साई कलेक्शन / रमेश पाटील" />
+          <label>व्यवसायाची श्रेणी</label>
+          <select id="jCategory">
+            <option>शेती काम</option>
+            <option>किराणा दुकान</option>
+            <option>मोबाईल दुकान</option>
+            <option>कापड दुकान</option>
+            <option>इतर व्यवसाय</option>
+          </select>
+          <label>ठिकाण / शहर</label>
+          <input type="text" id="jPlace" required placeholder="उदा. निळा / बुधवार पेठ, पुणे" />
+          <label>कामाचा तपशील व आवश्यक कामगार</label>
+          <textarea id="jDesc" rows="3" required placeholder="उदा. दुकानात २ सेल्समन हवे आहेत."></textarea>
+          <label>दिली जाणारी रोजंदारी (₹)</label>
+          <input type="number" id="jWage" required value="500" />
+          <button class="btn-primary" type="submit">जाहिरात लाईव्ह करा</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">कामाच्या उपलब्ध जाहिराती</div>
+        <div id="jobList"></div>
+      </div>
+    </section>
+
+    <section id="myBase" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">माझा बेस (ॲडमिन डॅशबोर्ड)</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="totalCommission">₹0</div>
+            <div class="stat-lbl">कमिशन जमा</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="unlockedCount">0</div>
+            <div class="stat-lbl">अनलॉक संपर्क</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="totalVehicles">0</div>
+            <div class="stat-lbl">एकूण वाहने</div>
+          </div>
+        </div>
+        <label>तुमचा UPI ID (कमिशन प्राप्त करण्यासाठी)</label>
+        <input type="text" id="upiId" value="dnyaneshwar@upi" onchange="saveUpi()" />
+        <div id="unlockLog" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <section id="policy" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">अधिकृत धोरण व नियम</div>
+        <div class="policy-box">
+          <b>कमिशन नियम:</b> संपर्क नंबर अनलॉक करण्यासाठी मालकाला/शेतकऱ्याला प्रति संपर्क ₹३० प्लॅटफॉर्म फी भरणे बंधनकारक आहे.
+        </div>
+        <ul style="line-height:1.7; padding-left:18px; font-size:0.88rem; color:#334155;">
+          <li><b>₹३० अनलॉक फी:</b> थेट संपर्क माहिती उघडण्यासाठी ₹३० फी लागेल.</li>
+          <li><b>पारदर्शक थेट जोडणी:</b> पेमेंट होताच फोन आणि व्हॉट्सॲपवरून थेट चर्चा करता येईल.</li>
+          <li><b>त्याच दिवशी रोजंदारी:</b> कामगाराला त्याचे पैसे संध्याकाळी रोखीने/UPI द्वारे मिळणे आवश्यक आहे.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="showTab('machinery', this)">
+      <span class="nav-icon">🚜</span>
+      <span>वाहने व यंत्रे</span>
+    </button>
+    <button class="nav-item" onclick="showTab('farmReq', this)">
+      <span class="nav-icon">🌾</span>
+      <span>शेतकरी मागणी</span>
+    </button>
+    <button class="nav-item" onclick="showTab('workers', this)">
+      <span class="nav-icon">👷</span>
+      <span>कामगार</span>
+    </button>
+    <button class="nav-item" onclick="showTab('postJob', this)">
+      <span class="nav-icon">📢</span>
+      <span>काम पोस्ट</span>
+    </button>
+    <button class="nav-item" onclick="showTab('myBase', this)">
+      <span class="nav-icon">📊</span>
+      <span>माझा बेस</span>
+    </button>
+  </nav>
+
+  <script>
+    let currentPhotoData = "";
+
+    const state = {
+      upi: localStorage.getItem("rk_upi") || "dnyaneshwar@upi",
+      commission: Number(localStorage.getItem("rk_comm") || 0),
+      logs: JSON.parse(localStorage.getItem("rk_logs") || "[]"),
+      vehicles: JSON.parse(localStorage.getItem("rk_vehicles") || JSON.stringify([
+        { id: 1, name: "बालाजी सूर्यवंशी", phone: "9850123456", type: "ट्रॅक्टर (नांगरणी / पेरणी / रोटर)", place: "निळा, ता. पूर्णा", rate: "₹१२००/एकरा", unlocked: false },
+        { id: 2, name: "रामेश्वर पवार", phone: "9765432109", type: "जेसीबी (खोदकाम / विहीर / नाला)", place: "परभणी", rate: "₹१०००/तास", unlocked: false },
+        { id: 3, name: "गजानन कठाळे", phone: "9422114455", type: "मळणी यंत्र (सोयाबीन / गहू / तूर)", place: "तपोवन, हिंगोली", rate: "₹८००/तास", unlocked: false }
+      ])),
+      farmRequests: JSON.parse(localStorage.getItem("rk_farms") || JSON.stringify([
+        { id: 1, farmer: "ज्ञानेश्वर सूर्यवंशी", phone: "9850998877", work: "सोयाबीन मळणी (खळे)", acres: "४ एकर", location: "निळा, ता. पूर्णा", photo: "", unlocked: false }
+      ])),
+      workers: JSON.parse(localStorage.getItem("rk_workers") || JSON.stringify([
+        { id: 1, name: "संतोष जाधव", phone: "9850112233", village: "पूर्णा", skill: "शेती काम", wage: 500, unlocked: false },
+        { id: 2, name: "विकास शिंदे", phone: "9765443322", village: "बुधवार पेठ, पुणे", skill: "किराणा दुकान कामगार", wage: 550, unlocked: false }
+      ])),
+      jobs: JSON.parse(localStorage.getItem("rk_jobs") || JSON.stringify([
+        { id: 1, owner: "साई कलेक्शन", category: "कापड दुकान", place: "पुणे", desc: "दुकानात १ हेल्पर हवा.", wage: 600 }
+      ]))
+    };
+
+    document.getElementById("upiId").value = state.upi;
+
+    function saveAll() {
+      localStorage.setItem("rk_upi", state.upi);
+      localStorage.setItem("rk_comm", String(state.commission));
+      localStorage.setItem("rk_logs", JSON.stringify(state.logs));
+      localStorage.setItem("rk_vehicles", JSON.stringify(state.vehicles));
+      localStorage.setItem("rk_farms", JSON.stringify(state.farmRequests));
+      localStorage.setItem("rk_workers", JSON.stringify(state.workers));
+      localStorage.setItem("rk_jobs", JSON.stringify(state.jobs));
+    }
+
+    function saveUpi() {
+      state.upi = document.getElementById("upiId").value.trim() || "dnyaneshwar@upi";
+      saveAll();
+    }
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      render();
+    }
+
+    function maskPhone(phone) {
+      return phone.slice(0, 4) + "******";
+    }
+
+    function previewFarmPhoto(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          currentPhotoData = evt.target.result;
+          const img = document.getElementById("photoPreview");
+          img.src = currentPhotoData;
+          img.classList.remove("hidden");
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function unlockItem(type, id) {
+      let item;
+      if (type === 'v') item = state.vehicles.find(x => x.id === id);
+      if (type === 'f') item = state.farmRequests.find(x => x.id === id);
+      if (type === 'w') item = state.workers.find(x => x.id === id);
+
+      if (!item || item.unlocked) return;
+      const ok = confirm(`UPI ID: ${state.upi}
+
+संपर्क नंबर अनलॉक करण्यासाठी ₹३० पेमेंट प्राप्त झाले आहे का? (पुष्टीसाठी OK दाबा)`);
+      if (!ok) return;
+
+      item.unlocked = true;
+      state.commission += 30;
+      state.logs.unshift(`${item.name || item.farmer} — ₹३० जमा | फोन: ${item.phone}`);
+      saveAll();
+      render();
+    }
+
+    function addVehicleDriver(e) {
+      e.preventDefault();
+      state.vehicles.unshift({
+        id: Date.now(),
+        name: document.getElementById("vName").value.trim(),
+        phone: document.getElementById("vPhone").value.trim(),
+        type: document.getElementById("vType").value,
+        place: document.getElementById("vPlace").value.trim(),
+        rate: document.getElementById("vRate").value.trim(),
+        unlocked: false
+      });
+      e.target.reset();
+      saveAll();
+      render();
+      alert("यंत्रचालकाची नोंदणी झाली आहे.");
+    }
+
+    function addFarmRequest(e) {
+      e.preventDefault();
+      state.farmRequests.unshift({
+        id: Date.now(),
+        farmer: document.getElementById("fName").value.trim(),
+        phone: document.getElementById("fPhone").value.trim(),
+        work: document.getElementById("fWork").value,
+        acres: document.getElementById("fAcres").value.trim(),
+        location: document.getElementById("fLocation").value.trim(),
+        photo: currentPhotoData,
+        unlocked: false
+      });
+      e.target.reset();
+      currentPhotoData = "";
+      document.getElementById("photoPreview").classList.add("hidden");
+      saveAll();
+      render();
+      alert("शेतकऱ्याची कामाची मागणी नोंदवली गेली आहे.");
+    }
+
+    function addWorker(e) {
+      e.preventDefault();
+      state.workers.unshift({
+        id: Date.now(),
+        name: document.getElementById("wName").value.trim(),
+        phone: document.getElementById("wPhone").value.trim(),
+        village: document.getElementById("wVillage").value.trim(),
+        skill: document.getElementById("wSkill").value,
+        wage: Number(document.getElementById("wWage").value),
+        unlocked: false
+      });
+      e.target.reset();
+      saveAll();
+      render();
+      alert("कामगाराची नोंदणी झाली आहे.");
+    }
+
+    function addJob(e) {
+      e.preventDefault();
+      state.jobs.unshift({
+        id: Date.now(),
+        owner: document.getElementById("jOwner").value.trim(),
+        category: document.getElementById("jCategory").value,
+        place: document.getElementById("jPlace").value.trim(),
+        desc: document.getElementById("jDesc").value.trim(),
+        wage: Number(document.getElementById("jWage").value)
+      });
+      e.target.reset();
+      saveAll();
+      render();
+      alert("कामाची जाहिरात पोस्ट झाली आहे.");
+    }
+
+    function filterMachinery(cat, btn) {
+      document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(cat);
+    }
+
+    function render(filterCat = 'all') {
+      const vList = document.getElementById("machineryList");
+      let filteredV = state.vehicles;
+      if (filterCat !== 'all') {
+        filteredV = state.vehicles.filter(v => v.type.includes(filterCat));
+      }
+
+      vList.innerHTML = filteredV.map(v => {
+        const phoneText = v.unlocked ? v.phone : maskPhone(v.phone);
+        const waMsg = encodeURIComponent(`नमस्कार ${v.name}, तुमच्या ${v.type} ची गरज आहे.`);
+        return `
+          <div class="item-card">
+            <span class="badge">${v.type}</span>
+            <div style="font-weight:700; font-size:1.05rem;">${v.name}</div>
+            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:2px;">📍 ${v.place} • दर: <b>${v.rate}</b></div>
+            <div style="margin-top:8px; font-size:0.9rem;">संपर्क: <b style="color:var(--primary-dark);">${phoneText}</b></div>
+            ${v.unlocked
+              ? `<div class="action-group">
+                   <a class="btn-call" href="tel:${v.phone}">📞 कॉल करा</a>
+                   <a class="btn-wa" target="_blank" href="https://wa.me/91${v.phone}?text=${waMsg}">💬 WhatsApp</a>
+                 </div>`
+              : `<button class="unlock-btn" style="margin-top:10px;" onclick="unlockItem('v', ${v.id})">🔒 ₹३० भरून संपर्क अनलॉक करा</button>`
+            }
+          </div>
+        `;
+      }).join("") || `<p style="font-size:0.85rem; color:var(--text-muted);">या प्रकारात अजून नोंदणी नाही.</p>`;
+
+      const fList = document.getElementById("farmReqList");
+      fList.innerHTML = state.farmRequests.map(f => {
+        const phoneText = f.unlocked ? f.phone : maskPhone(f.phone);
+        const waMsg = encodeURIComponent(`नमस्कार ${f.farmer}, तुमच्या ${f.work} कामासाठी संपर्क.`);
+        return `
+          <div class="item-card">
+            <span class="badge" style="background:#fff7ed; color:#c2410c;">${f.work}</span>
+            <div style="font-weight:700; font-size:1.05rem;">${f.farmer} (${f.acres})</div>
+            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:2px;">📍 ठिकाण: ${f.location}</div>
+            ${f.photo ? `<img src="${f.photo}" class="img-preview" alt="शेताचा फोटो" />` : ''}
+            <div style="margin-top:8px; font-size:0.9rem;">संपर्क: <b style="color:var(--primary-dark);">${phoneText}</b></div>
+            ${f.unlocked
+              ? `<div class="action-group">
+                   <a class="btn-call" href="tel:${f.phone}">📞 कॉल करा</a>
+                   <a class="btn-wa" target="_blank" href="https://wa.me/91${f.phone}?text=${waMsg}">💬 WhatsApp</a>
+                 </div>`
+              : `<button class="unlock-btn" style="margin-top:10px;" onclick="unlockItem('f', ${f.id})">🔒 ₹३० भरून संपर्क अनलॉक करा</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      const wList = document.getElementById("workerList");
+      wList.innerHTML = state.workers.map(w => {
+        const phoneText = w.unlocked ? w.phone : maskPhone(w.phone);
+        return `
+          <div class="item-card">
+            <span class="badge">${w.skill}</span>
+            <div style="font-weight:700; font-size:1.05rem;">${w.name}</div>
+            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:2px;">📍 ${w.village} • रोजंदारी: ₹${w.wage}</div>
+            <div style="margin-top:8px; font-size:0.9rem;">संपर्क: <b>${phoneText}</b></div>
+            ${w.unlocked
+              ? `<a class="btn-call" href="tel:${w.phone}" style="display:block; margin-top:8px;">📞 कॉल करा</a>`
+              : `<button class="unlock-btn" style="margin-top:10px;" onclick="unlockItem('w', ${w.id})">🔒 ₹३० भरून संपर्क अनलॉक करा</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      const jList = document.getElementById("jobList");
+      jList.innerHTML = state.jobs.map(j => `
+        <div class="item-card">
+          <span class="badge" style="background:#fff7ed; color:#c2410c;">${j.category}</span>
+          <div style="font-weight:700; font-size:1.05rem;">${j.owner}</div>
+          <div style="color:var(--text-muted); font-size:0.85rem; margin-top:2px;">📍 ${j.place} • रोजंदारी: <b>₹${j.wage}</b></div>
+          <p style="margin:8px 0 0; font-size:0.88rem; color:#334155; line-height:1.5;">${j.desc}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("totalCommission").textContent = "₹" + state.commission;
+      document.getElementById("unlockedCount").textContent = state.vehicles.filter(x => x.unlocked).length + state.farmRequests.filter(x => x.unlocked).length + state.workers.filter(x => x.unlocked).length;
+      document.getElementById("totalVehicles").textContent = state.vehicles.length;
+
+      const logBox = document.getElementById("unlockLog");
+      logBox.innerHTML = state.logs.length
+        ? state.logs.map(l => `<div class="item-card" style="font-size:0.85rem;">✅ ${l}</div>`).join("")
+        : `<p style="font-size:0.85rem; color:var(--text-muted);">अजून कोणताही संपर्क अनलॉक झालेला नाही.</p>`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
